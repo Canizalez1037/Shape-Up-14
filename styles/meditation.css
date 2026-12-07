@@ -1,0 +1,7 @@
+/* Chapter 13: media-only adjustments; the existing layout is in main.css. */
+.meditation-page video { display:block; width:100%; max-width:640px; height:auto; margin:.75em 0 1.5em; }
+.meditation-track { margin:0 0 1em; }
+.meditation-track h4 { margin-bottom:.35em; }
+.meditation-track audio { display:block; width:100%; max-width:420px; }
+.meditation-benefits { margin:.5em 0 1.5em 1.4em; }
+.meditation-benefits li { margin-bottom:.65em; line-height:1.5; }
