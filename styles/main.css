@@ -1,0 +1,375 @@
+/* Shape Up 14 - responsive CSS grid layout */
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    background-color: white;
+}
+
+body {
+    width: 100%;
+    margin: 0;
+    border: none;
+    box-shadow: none;
+    background-color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: clamp(14px, 1.2vw, 18px);
+}
+
+/* Header */
+header {
+    min-height: 8em;
+    padding: clamp(1em, 2.5vw, 2em) clamp(1em, 4vw, 3em);
+    border-bottom: 3px solid steelblue;
+    background-image: linear-gradient(to bottom, white 0%, lightsteelblue 100%);
+    overflow: auto;
+}
+
+header img {
+    float: left;
+    width: 12vw;
+    min-width: 100px;
+    max-width: 120px;
+    height: auto;
+    margin-right: clamp(1em, 2.5vw, 2em);
+}
+
+header h1 {
+    padding-top: 0.15em;
+    color: steelblue;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-style: italic;
+}
+
+header h2 {
+    margin-top: 0.25em;
+    font-size: clamp(1.15rem, 2.3vw, 1.6rem);
+}
+
+/* Mobile-first: content stacks, with resources after the section */
+main {
+    clear: both;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 1.5rem;
+    width: 100%;
+    padding: clamp(1.25em, 3vw, 2.5em) clamp(1em, 4vw, 3em);
+}
+section {
+    min-width: 0;
+}
+.resources {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: clamp(0.9em, 2vw, 1.25em);
+    border: 3px solid steelblue;
+    border-radius: 12px;
+}
+
+section h2 {
+    margin: 0.75em 0 0.5em;
+    font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+}
+
+section h2:first-child {
+    margin-top: 0;
+}
+
+section h3 {
+    margin: 0.85em 0 0.25em;
+    font-size: clamp(1rem, 1.6vw, 1.25rem);
+}
+
+p {
+    margin-bottom: 0.75em;
+    line-height: 1.45;
+}
+
+blockquote {
+    margin: 0.5em clamp(1em, 3vw, 2em) 1em;
+    line-height: 1.45;
+}
+
+a {
+    font-weight: bold;
+}
+
+section a:link,
+section a:visited {
+    color: maroon;
+}
+
+section a:hover,
+section a:focus {
+    color: steelblue;
+}
+
+.resources h2 {
+    margin-bottom: 0.5em;
+    color: maroon;
+    font-size: clamp(1.2rem, 2vw, 1.5rem);
+}
+
+.resources ul {
+    margin-left: 1.5em;
+}
+
+.resources li {
+    margin-bottom: 0.25em;
+    line-height: 1.5;
+}
+
+.resources a:link,
+.resources a:visited {
+    color: steelblue;
+}
+
+.resources a:hover,
+.resources a:focus {
+    color: maroon;
+}
+
+footer {
+    padding: 1em 0;
+    background-color: steelblue;
+    color: white;
+}
+
+footer p {
+    margin: 0;
+    font-size: clamp(0.8rem, 1.1vw, 0.95rem);
+    text-align: center;
+}
+
+/* Header and mobile-friendly typography */
+@media screen and (max-width: 480px) {
+    header img {
+        float: none;
+        display: block;
+        margin: 0 auto 0.75em;
+    }
+    header h1,
+    header h2 { text-align: center; }
+}
+
+/* Shape Up 8: default navigation is a mobile dropdown */
+.navbar {
+    position: relative;
+    z-index: 10;
+    background-color: steelblue;
+}
+.navbar .menu-toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+.navbar .menu-btn {
+    display: block;
+    width: 100%;
+    padding: 0.8em 1em;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+.navbar .menu-btn::before { content: "☰ "; }
+.navbar .menu-toggle:checked + .menu-btn::before { content: "✕ "; }
+.navbar .menu-toggle:focus-visible + .menu-btn { outline: 3px solid white; outline-offset: -3px; }
+.navbar .menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    list-style: none;
+    margin: 0;
+    padding: 0.3rem;
+    background: steelblue;
+    box-shadow: 0 5px 9px rgba(0,0,0,.25);
+}
+.navbar .menu-toggle:checked ~ .menu { display: grid; grid-template-columns: minmax(0, 1fr); }
+.navbar .menu > li { position: relative; min-width: 0; }
+.navbar a {
+    display: block;
+    padding: 0.75em 1em;
+    color: white;
+    font-weight: normal;
+    text-align: left;
+    text-decoration: none;
+    border: 2px solid transparent;
+    border-radius: 0.6em;
+}
+.navbar a:visited { color: white; }
+.navbar a:hover,
+.navbar a:focus-visible {
+    background: #315b7e;
+    text-decoration: underline;
+    outline: 2px solid white;
+    outline-offset: -4px;
+}
+.navbar a.current,
+.navbar a.current:visited,
+.navbar a.current:hover,
+.navbar a.current:focus-visible {
+    border: 2px solid white;
+    background: steelblue;
+    font-weight: bold;
+    text-decoration: none;
+}
+.navbar .submenu {
+    display: none;
+    position: static;
+    z-index: 30;
+    list-style: none;
+    margin: 0 0 0 1em;
+    padding: 0.25em;
+    background-color: #315b7e;
+}
+.navbar .submenu a { text-align: left; white-space: normal; }
+.navbar .has-submenu:hover > .submenu,
+.navbar .has-submenu:focus-within > .submenu { display: block; }
+
+/* Wide enough for a single-row navigation menu */
+@media screen and (min-width: 760px) {
+    .navbar .menu-btn { display: none; }
+    .navbar .menu,
+    .navbar .menu-toggle:checked ~ .menu {
+        display: grid;
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(0, 1fr);
+        position: static;
+        align-items: stretch;
+        padding: 0.35rem;
+        box-shadow: none;
+    }
+    .navbar a { text-align: center; }
+    .navbar .submenu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        min-width: 100%;
+        width: max-content;
+        max-width: min(90vw, 22rem);
+        margin: 0;
+        box-shadow: 0 4px 8px rgba(0,0,0,.2);
+    }
+}
+
+/* At wider widths, place the resources on the right */
+@media screen and (min-width: 850px) {
+    main { grid-template-columns: minmax(0, 72fr) minmax(220px, 28fr); align-items: start; gap: clamp(1rem, 3vw, 2.5rem); }
+    .resources { min-width: 0; width: auto; }
+}
+
+/* Chapter 9: Strength Training page lists and links */
+header .logo-link { display: inline; }
+.strength-page ul,
+.strength-page ol {
+    margin: 0.3em 0 1em 1.8em;
+    padding-left: 0.5em;
+}
+.strength-page li { margin-bottom: 0.45em; line-height: 1.45; }
+.strength-page li::marker { color: steelblue; }
+.strength-page h3 { color: steelblue; }
+.strength-page p:last-child { margin-top: 1.1em; }
+.strength-page p:last-child a { overflow-wrap: anywhere; }
+.strength-page + .resources ul {
+    list-style: none;
+    margin-left: 0;
+    padding-left: 0;
+}
+
+
+/* Chapter 10: American Captain display font */
+@font-face {
+    font-family: "American Captain";
+    src: local("American Captain"),
+         url("../fonts/American Captain.ttf") format("truetype");
+    font-style: normal;
+    font-weight: normal;
+    font-display: swap;
+}
+header h1 {
+    font-family: "American Captain", Impact, sans-serif;
+    font-style: normal;
+    letter-spacing: 0.025em;
+}
+
+/* Chapter 10: figure and wrapped text on Stress Relief page */
+.stress-page .stress-figure {
+    float: left;
+    width: min(42%, 260px);
+    margin: 0 1.2em 0.75em 0;
+}
+.stress-page .stress-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.stress-page .stress-figure figcaption {
+    font-size: 0.85em;
+    line-height: 1.35;
+    text-align: center;
+    padding-top: 0.35em;
+}
+.stress-page .stress-intro {
+    display: flow-root;
+}
+.stress-page .stress-intro > p:first-of-type {
+    margin-top: 0;
+}
+@media screen and (max-width: 480px) {
+    .stress-page .stress-figure {
+        width: min(45%, 200px);
+        margin-right: 0.85em;
+    }
+}
+
+/* Chapter 10: resource links with individual icons */
+.resources ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.resources li {
+    position: relative;
+    min-height: 28px;
+    padding-left: 35px;
+    margin-bottom: 0.65em;
+}
+.resources li::before {
+    content: "";
+    position: absolute;
+    top: 0.1em;
+    left: 0;
+    width: 26px;
+    height: 26px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+}
+.resources li:nth-child(1)::before { background-image: url("../images/run-icon.png"); }
+.resources li:nth-child(2)::before { background-image: url("../images/stretch-icon.png"); }
+.resources li:nth-child(3)::before { background-image: url("../images/strength-icon.png"); }
+.resources li:nth-child(4)::before { background-image: url("../images/cardio-icon.png"); }
+.resources li:nth-child(5)::before { background-image: url("../images/yoga-icon.png"); }
+
+/* Chapter 10: stress management tip list */
+.stress-tips-list {
+    margin: 0.35em 0 1.1em 1.5em;
+    padding-left: 0.5em;
+}
+.stress-tips-list li {
+    margin-bottom: 0.45em;
+    line-height: 1.45;
+}
+.stress-tips-list li::marker { color: steelblue; }
